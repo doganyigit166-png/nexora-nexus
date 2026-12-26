@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NEXORA NEXUS 3.0</title>
+<style>
+:root{--bg:#06101d;--panel:#0c1d30;--line:#1a5270;--cyan:#39d8ff;--text:#e9f8ff;--muted:#8baabd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#123c56 0,#071421 45%,#030912 100%);color:var(--text);font:15px system-ui,Arial;min-height:100vh}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #16435a}
+.brand{font-weight:800;letter-spacing:3px;color:var(--cyan);font-size:20px}.sub{font-size:10px;color:var(--muted);letter-spacing:2px}
+main{max-width:1100px;margin:auto;padding:18px}.hero{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(130deg,#0b263b,#081625);box-shadow:0 0 30px #0a789022}
+h1{font-size:clamp(22px,4vw,34px);margin:0 0 7px}.status{color:#77e9b3;font-size:12px;letter-spacing:1px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}
+.tile{min-height:112px;background:#0a1b2b;border:1px solid #16445c;border-radius:15px;padding:15px;color:var(--text);text-align:left;cursor:pointer}
+.tile:active,.tile:hover{border-color:var(--cyan);box-shadow:0 0 18px #22cfff22}.tile b{display:block;color:var(--cyan);font-size:16px;margin:8px 0 4px}.tile small{color:var(--muted)}
+.panel{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:16px;background:#081827}
+#output{white-space:pre-wrap;color:#cdeeff;line-height:1.5;min-height:55px}
+.assistant{position:fixed;right:18px;bottom:18px;width:66px;height:66px;border-radius:50%;border:2px solid #7cecff;background:radial-gradient(circle,#1c7192,#08243a);color:white;font-size:25px;box-shadow:0 0 28px #2bcfff66;cursor:pointer}
+.assistant span{font-size:9px;display:block;letter-spacing:1px}
+.chat{display:none;position:fixed;right:16px;bottom:96px;width:min(390px,calc(100vw - 32px));background:#071725;border:1px solid #35bfe8;border-radius:18px;padding:15px;box-shadow:0 0 35px #00bfff33}
+.chat.open{display:block}.chathead{display:flex;justify-content:space-between;align-items:center;color:var(--cyan);font-weight:700}.chatbody{height:190px;overflow:auto;margin:12px 0;padding:10px;background:#030d17;border-radius:10px;font-size:13px;white-space:pre-wrap}
+.controls{display:flex;gap:7px}.controls input{min-width:0;flex:1;background:#10283a;border:1px solid #24536b;border-radius:10px;padding:11px;color:white}.controls button,.action{background:#0c536d;border:1px solid #42c9eb;color:white;border-radius:10px;padding:10px 12px;cursor:pointer}
+footer{text-align:center;color:#68889a;font-size:11px;padding:28px}
+@media(min-width:700px){.hero{padding:28px}.tile{min-height:130px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NEXORA</div><div class="sub">NEXUS 3.0 • CONTROL SYSTEM</div></div><div class="status">● SYSTEM READY</div></header>
+<main>
+<section class="hero"><div class="sub">PERSONAL INTELLIGENCE INTERFACE</div><h1>Merhaba. Ben NEXUS.</h1><p style="color:var(--muted);margin:0">Kontrol merkezine hoş geldin. Bir modül seç veya sağ alttaki asistanla konuş.</p></section>
+<section class="grid">
+<button class="tile" onclick="weather()"><span>🌦️</span><b>Hava Durumu</b><small>Gerçek zamanlı hava verisi</small></button>
+<button class="tile" onclick="earthquakes()"><span>🌍</span><b>Depremler</b><small>USGS son kayıtları</small></button>
+<button class="tile" onclick="currency()"><span>💱</span><b>Döviz</b><small>Güncel referans kurları</small></button>
+<button class="tile" onclick="openLink('https://www.nasa.gov/')"><span>🚀</span><b>NASA / Uzay</b><small>Resmî NASA sitesi</small></button>
+<button class="tile" onclick="openLink('https://www.flightradar24.com/')"><span>✈️</span><b>Uçuş Takibi</b><small>Harita üzerinden takip</small></button>
+<button class="tile" onclick="openLink('https://www.marinetraffic.com/')"><span>🚢</span><b>Gemi Takibi</b><small>Canlı gemi haritası</small></button>
+<button class="tile" onclick="openLink('https://www.google.com/maps')"><span>🗺️</span><b>Dünya Haritası</b><small>Şehir ve konum keşfi</small></button>
+<button class="tile" onclick="openLink('https://www.google.com/search?q=public+live+city+webcams')"><span>📹</span><b>Şehir Kameraları</b><small>Herkese açık yayınlar</small></button>
+<button class="tile" onclick="openLink('https://news.google.com/')"><span>📰</span><b>Dünya Haberleri</b><small>Güncel haber akışı</small></button>
+</section>
+<section class="panel"><div class="sub">NEXUS DATA CONSOLE</div><div id="output">Sistem hazır. Bir modül aç veya NEXUS'a komut ver.</div></section>
+</main>
+<footer>NEXORA NEXUS 3.0 • Bazı modüller harici hizmetlerde açılır. Veriler kaynakların erişilebilirliğine bağlıdır.</footer>
+<button class="assistant" onclick="toggleChat()" aria-label="NEXUS asistanı">✦<span>NEXUS</span></button>
+<div class="chat" id="chat">
+ <div class="chathead"><span>✦ NEXUS ASİSTAN • SORU-CEVAP</span><button class="action" onclick="toggleChat()">✕</button></div>
+ <div class="chatbody" id="chatbody">NEXUS çevrimiçi. Bana soru sorabilir veya mikrofon düğmesini deneyebilirsin.\nÖrnek: “Fotosentez nedir?”\nBilgi cevapları Türkçe Wikipedia aramasıyla kaynaklandırılır.</div>
+ <div class="controls"><input id="cmd" placeholder="NEXUS'a komut ver..." onkeydown="if(event.key==='Enter')sendCommand()"><button onclick="sendCommand()">Gönder</button><button onclick="listen()" title="Sesle komut">🎙️</button></div>
+</div>
+<script>
+const out=document.getElementById('output'), chatbody=document.getElementById('chatbody');
+function show(t){out.textContent=t}
+function openLink(url){window.open(url,'_blank','noopener')}
+async function weather(){
+ show('Konum izni isteniyor...'); if(!navigator.geolocation){show('Bu cihaz konum bilgisini desteklemiyor.');return}
+ navigator.geolocation.getCurrentPosition(async p=>{try{let u=`https://api.open-meteo.com/v1/forecast?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto`;let d=await(await fetch(u)).json();let c=d.current;show(`HAVA DURUMU\\nSıcaklık: ${c.temperature_2m} °C\\nNem: %${c.relative_humidity_2m}\\nRüzgâr: ${c.wind_speed_10m} km/sa\\nKaynak: Open-Meteo`)}catch(e){show('Hava verisi alınamadı. İnternet bağlantını kontrol et.')}},()=>show('Konum izni verilmedi. Tarayıcıdan konum iznini açabilirsin.'));
+}
+async function earthquakes(){show('Son deprem kayıtları alınıyor...');try{let d=await(await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson')).json();let rows=d.features.slice(0,7).map(x=>{let p=x.properties;return `• ${p.place} — ${p.mag} büyüklük`});show('SON 24 SAAT / USGS\\n'+rows.join('\\n'))}catch(e){show('Deprem verisi alınamadı.')} }
+async function currency(){show('Döviz verisi alınıyor...');try{let d=await(await fetch('https://api.frankfurter.app/latest?from=USD&to=TRY,EUR,GBP')).json();show(`DÖVİZ REFERANS KURLARI\\nTarih: ${d.date}\\n1 USD = ${d.rates.TRY} TRY\\n1 USD = ${d.rates.EUR} EUR\\n1 USD = ${d.rates.GBP} GBP\\nKaynak: Frankfurter`)}catch(e){show('Kur verisi alınamadı.')} }
+function toggleChat(){document.getElementById('chat').classList.toggle('open')}
+function say(t){if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+function reply(t){chatbody.textContent+='\\n\\nNEXUS: '+t;chatbody.scrollTop=chatbody.scrollHeight;say(t)}
+function runCommand(raw){let s=raw.toLocaleLowerCase('tr-TR');chatbody.textContent+='\\n\\nSen: '+raw;
+ if(s.includes('hava')){reply('Hava durumu modülünü açıyorum.');weather()}
+ else if(s.includes('deprem')){reply('Deprem verilerini getiriyorum.');earthquakes()}
+ else if(s.includes('döviz')||s.includes('kur')){reply('Döviz modülünü açıyorum.');currency()}
+ else if(s.includes('nasa')||s.includes('uzay')){reply('NASA sayfasını açıyorum.');openLink('https://www.nasa.gov/')}
+ else if(s.includes('uçak')||s.includes('uçuş')){reply('Uçuş takip haritasını açıyorum.');openLink('https://www.flightradar24.com/')}
+ else if(s.includes('gemi')){reply('Gemi takip haritasını açıyorum.');openLink('https://www.marinetraffic.com/')}
+ else if(s.includes('harita')){reply('Haritayı açıyorum.');openLink('https://www.google.com/maps')}
+ else if(s.includes('haber')){reply('Haberleri açıyorum.');openLink('https://news.google.com/')}
+ else if(s.includes('merhaba')||s.includes('selam'))reply('Merhaba! Bana genel bilgi soruları da sorabilirsin. Örneğin “Fotosentez nedir?”')
+ else { reply('Sorunu kaynaklarda arıyorum...'); askKnowledge(raw); }
+}
+async function askKnowledge(question){
+ try{
+  const searchUrl='https://tr.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(question)+'&format=json&utf8=1&origin=*';
+  const searchData=await (await fetch(searchUrl)).json();
+  const hit=searchData?.query?.search?.[0];
+  if(!hit){reply('Bu soruya uygun bir kaynak bulamadım. Soruyu biraz daha açık yazar mısın?');return;}
+  const title=hit.title;
+  const summaryUrl='https://tr.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title);
+  const article=await (await fetch(summaryUrl)).json();
+  const extract=article.extract||hit.snippet?.replace(/<[^>]*>/g,'')||'Kaynakta kısa bir açıklama bulunamadı.';
+  const link=article.content_urls?.desktop?.page||'https://tr.wikipedia.org/wiki/'+encodeURIComponent(title);
+  reply(extract+'\\n\\nKaynak: '+title+'\\n'+link+'\\n\\nNot: Bu sürüm kaynaklı bilgi araması yapar; henüz tam kapsamlı bir yapay zekâ modeli değildir.');
+ }catch(e){reply('Şu anda bilgi kaynağına bağlanamadım. İnternet bağlantını kontrol edip tekrar deneyebilirsin.');}
+}
+function sendCommand(){let el=document.getElementById('cmd'),v=el.value.trim();if(v){el.value='';runCommand(v)}}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){reply('Bu tarayıcı ses tanımayı desteklemiyor. Yazılı komut kullanabilirsin.');return}
+ let r=new SR();r.lang='tr-TR';r.onresult=e=>runCommand(e.results[0][0].transcript);r.onerror=()=>reply('Mikrofon kullanılamadı. Mikrofon iznini kontrol et.');r.start();
+}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
